@@ -1,0 +1,112 @@
+.game-card {
+  padding: 0.65rem;
+  cursor: pointer;
+}
+
+.cover {
+  position: relative;
+  height: 148px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.5), transparent 45%);
+}
+
+.cover-icon {
+  font-size: 3.6rem;
+  filter: drop-shadow(0 10px 12px rgba(70, 50, 120, 0.18));
+  transition: transform 0.25s ease;
+}
+
+.game-card:hover .cover-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.rating {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 1;
+  padding: 0.28rem 0.55rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #d98b2b;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.status {
+  position: absolute;
+  z-index: 1;
+  top: 0.7rem;
+  right: 0.7rem;
+}
+
+.play-btn {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7c5ce0;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+}
+
+.game-card:hover .play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.game-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 0.35rem 0.2rem;
+}
+
+.game-info h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+.game-info p {
+  margin: 0.2rem 0 0;
+  color: var(--pv-muted);
+  font-size: 0.68rem;
+}
+
+.genre-chip {
+  flex: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  background: #f5f2fd;
+  color: #7d6ab5;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.progress-row {
+  padding: 0.5rem 0.35rem 0.3rem;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #b39af5, #8062e4);
+}

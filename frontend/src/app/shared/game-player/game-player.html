@@ -1,0 +1,69 @@
+@if (launcher.activeGame(); as game) {
+  <div class="player-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="game.title">
+    <div class="player-modal">
+      <header class="player-head" [style.background]="game.coverGradient">
+        <div class="player-title">
+          <span class="player-icon">{{ game.icon }}</span>
+          <div>
+            <span class="player-kicker">{{ theme().label }}</span>
+            <h2>{{ game.title }}</h2>
+          </div>
+        </div>
+        <div class="player-stats">
+          <span><i class="bi bi-star-fill"></i> {{ score() }}</span>
+          <span><i class="bi bi-clock"></i> {{ timeLeft() }}s</span>
+        </div>
+        <button class="player-close" type="button" aria-label="Close game" (click)="close()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="player-body">
+        @if (phase() === 'ready') {
+          <div class="player-intro">
+            <div class="intro-glow" [style.background]="game.coverGradient">{{ game.icon }}</div>
+            <span class="badge-soft">{{ theme().label }} · 30 seconds</span>
+            <h3>Ready for {{ theme().label }}?</h3>
+            <p>{{ theme().objective }}</p>
+            <button class="btn btn-primary btn-lg" type="button" (click)="start()">
+              <i class="bi bi-play-fill me-1"></i> Start Game
+            </button>
+          </div>
+        } @else if (phase() === 'playing') {
+          <div
+            [class]="'arena arena--' + theme().key"
+            [style.--game-bg]="game.coverGradient"
+          >
+            @for (dot of [1, 2, 3, 4, 5, 6]; track dot) {
+              <span class="arena-spark" [style.left.%]="(dot * 13) % 90" [style.top.%]="(dot * 23) % 80"></span>
+            }
+            <button
+              class="target"
+              type="button"
+              aria-label="Hit target"
+              [style.left.%]="target().x"
+              [style.top.%]="target().y"
+              (click)="hit()"
+            >
+              <span class="target-icon">{{ theme().targetIcon }}</span>
+            </button>
+            <span class="arena-hint">{{ theme().arenaLabel }} · tap to score</span>
+          </div>
+        } @else {
+          <div class="player-intro">
+            <div class="intro-glow" [style.background]="game.coverGradient"><i class="bi bi-trophy-fill"></i></div>
+            <span class="badge-soft">Round complete</span>
+            <h3>You scored {{ score() }} points!</h3>
+            <p>Nice reflexes. Want to beat your score in {{ game.title }}?</p>
+            <div class="intro-actions">
+              <button class="btn btn-primary btn-lg" type="button" (click)="start()">
+                <i class="bi bi-arrow-repeat me-1"></i> Play Again
+              </button>
+              <button class="btn btn-light btn-lg" type="button" (click)="close()">Back to library</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

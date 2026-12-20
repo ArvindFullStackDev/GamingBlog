@@ -1,0 +1,362 @@
+.page-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 1.9rem;
+  background: linear-gradient(115deg, #efe6ff, #ffe8f2 70%, #fff1dc);
+}
+
+.page-head h1 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.8rem;
+}
+
+.page-head p {
+  font-size: 0.85rem;
+}
+
+.head-art {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #fff;
+  background: linear-gradient(135deg, #b79af6, #7c5ce0);
+  box-shadow: 0 12px 26px rgba(124, 92, 224, 0.25);
+}
+
+/* Featured game tabs */
+.featured-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.featured-tab {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #e2d7ff;
+  border-radius: 99px;
+  background: #fff;
+  color: #7c5ce0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.featured-tab:hover {
+  background: #f1eaff;
+}
+
+.featured-tab.active {
+  border-color: #7c5ce0;
+  background: #7c5ce0;
+  color: #fff;
+}
+
+/* Featured banner */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  padding: 1.6rem 2rem;
+  background: linear-gradient(120deg, #f3edff, #ffe9f3);
+}
+
+.spotlight-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.spotlight-copy h2 {
+  margin: 0.65rem 0 0.3rem;
+  font-size: 1.55rem;
+}
+
+.spotlight-copy p {
+  font-size: 0.83rem;
+}
+
+.spotlight-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 30%;
+  display: grid;
+  place-items: center;
+}
+
+.spotlight-art > span {
+  position: relative;
+  z-index: 1;
+  font-size: 4.6rem;
+  filter: drop-shadow(0 14px 18px rgba(90, 60, 150, 0.2));
+}
+
+.art-ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Game thumbnails */
+.game-tile {
+  display: block;
+  padding: 0.6rem;
+  color: inherit;
+  border: 2px solid transparent;
+}
+
+.game-tile.selected {
+  border-color: #a88cf3;
+  box-shadow: 0 12px 30px rgba(124, 92, 224, 0.2);
+}
+
+.tile-cover {
+  position: relative;
+  height: 125px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tile-icon {
+  font-size: 3.3rem;
+  filter: drop-shadow(0 8px 10px rgba(70, 50, 120, 0.18));
+  transition: transform 0.2s ease;
+}
+
+.game-tile:hover .tile-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.tile-count {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7c5ce0;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.tile-open {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #7c5ce0;
+  font-size: 0.7rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.game-tile:hover .tile-open,
+.game-tile:focus-visible .tile-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tile-body {
+  padding: 0.7rem 0.35rem 0.25rem;
+}
+
+.tile-body h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.tile-body p {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--pv-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platform {
+  color: #8b6eea;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Cheat list panel */
+.cheat-panel {
+  padding: 1.5rem;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--pv-line);
+}
+
+.panel-head h2 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1.35rem;
+}
+
+.panel-head p {
+  font-size: 0.78rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 0 0.3rem;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cheat-search {
+  position: relative;
+  min-width: 220px;
+}
+
+.cheat-search i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a6a0c2;
+  font-size: 0.85rem;
+}
+
+.cheat-search input {
+  padding-left: 2.3rem;
+  font-size: 0.8rem;
+}
+
+.cheat-card {
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--pv-line);
+  border-radius: 16px;
+  background: #fbfaff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cheat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(93, 72, 155, 0.1);
+}
+
+.cheat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.copy-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.28rem 0.55rem;
+  background: #efe9ff;
+  color: #7c5ce0;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.copy-btn:hover {
+  background: #e2d7ff;
+}
+
+.cheat-code {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed #d9cdfa;
+  border-radius: 10px;
+  background: #fff;
+  color: #5b3fc0;
+  font-family: 'Outfit', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+}
+
+.cheat-desc {
+  margin: 0.6rem 0 0;
+  color: #7e789d;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.select-hint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem;
+}
+
+.select-hint > i {
+  font-size: 1.8rem;
+  color: #b39af5;
+}
+
+.select-hint h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+
+.select-hint p {
+  font-size: 0.78rem;
+}
+
+.empty-state i {
+  font-size: 2.2rem;
+  color: #c8bee9;
+}
+
+.empty-state h3 {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+
+.empty-state p {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 767.98px) {
+  .page-head,
+  .spotlight {
+    padding: 1.3rem;
+  }
+
+  .spotlight-art {
+    opacity: 0.28;
+    width: 55%;
+  }
+}

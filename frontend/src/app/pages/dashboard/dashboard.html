@@ -1,0 +1,219 @@
+@if (data(); as vm) {
+  <div class="fade-up">
+    <!-- Welcome banner -->
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR GAMING SPACE</span>
+        <h1>Welcome back, Alex <span class="wave">👋</span></h1>
+        <p>
+          Ready to jump back in? You have <strong>{{ vm.continuePlaying.length }} games</strong> in progress
+          and a tournament just around the corner.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" routerLink="/library">
+            Explore games <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a class="btn btn-light" routerLink="/tournaments">View tournaments</a>
+          <a class="btn btn-light" routerLink="/cheats">
+            Explore Cheat Code <i class="bi bi-lightning-charge ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="hero-controller float-soft"><i class="bi bi-controller"></i></div>
+        <div class="hero-badge"><i class="bi bi-lightning-charge-fill"></i> Level 28</div>
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✦</div>
+      </div>
+    </section>
+
+    <!-- Stat cards -->
+    <section class="row g-3 mt-1">
+      @for (stat of vm.stats; track stat.id) {
+        <div class="col-6 col-xl-3">
+          <div class="soft-card stat-card hoverable">
+            <div class="stat-top">
+              <div [class]="'stat-icon tone-' + stat.tone"><i [class]="'bi ' + stat.icon"></i></div>
+              <span class="tiny muted">{{ stat.hint }}</span>
+            </div>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+            <div class="stat-change"><i class="bi bi-graph-up-arrow"></i> {{ stat.change }}</div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <!-- Continue playing + weekly chart -->
+    <section class="row g-3 mt-1">
+      <div class="col-xl-8">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Continue Playing</h3>
+              <div class="sub">Pick up right where you left off</div>
+            </div>
+            <a class="text-link" routerLink="/library">View library <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+
+          <div class="continue-list">
+            @for (game of vm.continuePlaying; track game.id) {
+              <div class="continue-row">
+                <div class="continue-cover" [style.background]="game.coverGradient">{{ game.icon }}</div>
+                <div class="continue-main">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <strong>{{ game.title }}</strong>
+                    <span class="tiny muted">{{ game.progress }}%</span>
+                  </div>
+                  <div class="tiny muted">{{ game.genre }} · {{ game.hoursPlayed }}h played</div>
+                  <div class="progress mt-2">
+                    <div class="progress-bar" role="progressbar" [style.width.%]="game.progress"></div>
+                  </div>
+                </div>
+                <button class="resume-btn" type="button" aria-label="Resume {{ game.title }}" (click)="resume(game)">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Weekly Activity</h3>
+              <div class="sub">Hours played this week</div>
+            </div>
+            <span class="badge-soft">32h</span>
+          </div>
+
+          <div class="chart">
+            @for (day of vm.weeklyActivity; track day.day) {
+              <div class="chart-col">
+                <div class="chart-bar-wrap" [attr.title]="day.hours + ' hours'">
+                  <div class="chart-bar" [style.height.%]="(day.hours / chartMax()) * 100"></div>
+                </div>
+                <span class="chart-label">{{ day.day }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="chart-foot">
+            <i class="bi bi-info-circle"></i> You played <strong>4.6h</strong> more than last week
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured games + leaderboard -->
+    <section class="row g-3 mt-1">
+      <div class="col-xl-8">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Featured Games</h3>
+              <div class="sub">Handpicked for your play style</div>
+            </div>
+            <a class="text-link" routerLink="/library">See all <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+          <div class="row g-3">
+            @for (game of vm.featuredGames; track game.id) {
+              <div class="col-sm-6 col-lg-3"><app-game-card [game]="game" /></div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Leaderboard</h3>
+              <div class="sub">Top players this season</div>
+            </div>
+            <i class="bi bi-trophy-fill leader-trophy"></i>
+          </div>
+
+          <div class="leader-list">
+            @for (entry of vm.leaderboard; track entry.rank) {
+              <div class="leader-row" [class.is-you]="entry.player === 'Alex Rivera'">
+                <span [class]="'rank rank-' + entry.rank">{{ entry.rank }}</span>
+                <div [class]="'avatar tone-' + entry.tone">{{ entry.initials }}</div>
+                <div class="leader-copy">
+                  <strong>{{ entry.player }}</strong>
+                  <span>{{ entry.points.toLocaleString() }} pts</span>
+                </div>
+                <i [class]="'bi trend ' + (entry.trend === 'up' ? 'bi-arrow-up-right' : 'bi-arrow-down-right')"></i>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity + tournaments -->
+    <section class="row g-3 mt-1">
+      <div class="col-xl-7">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Recent Activity</h3>
+              <div class="sub">What your squad has been up to</div>
+            </div>
+            <span class="badge-soft"><span class="live-dot"></span> Live</span>
+          </div>
+
+          <div class="timeline">
+            @for (item of vm.activities; track item.id) {
+              <div class="timeline-row">
+                <div [class]="'avatar tone-' + item.tone">{{ item.initials }}</div>
+                <div class="timeline-copy">
+                  <div><strong>{{ item.user }}</strong> <span>{{ item.action }}</span> <strong>{{ item.game }}</strong></div>
+                  <span class="tiny muted">{{ item.time }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-5">
+        <div class="soft-card h-100">
+          <div class="section-heading">
+            <div>
+              <h3>Upcoming Tournaments</h3>
+              <div class="sub">Don't miss the next match</div>
+            </div>
+            <a class="text-link" routerLink="/tournaments">All <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+
+          <div class="tournament-list">
+            @for (tournament of vm.tournaments; track tournament.id) {
+              <div class="tournament-row">
+                <div [class]="'tournament-icon tone-' + tournament.tone"><i class="bi bi-trophy"></i></div>
+                <div class="tournament-copy">
+                  <strong>{{ tournament.name }}</strong>
+                  <span>{{ tournament.game }} · {{ tournament.date }}</span>
+                </div>
+                <div class="tournament-prize">
+                  <strong>{{ tournament.prize }}</strong>
+                  <span class="tiny muted">{{ tournament.participants }} players</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+} @else {
+  <div class="soft-card text-center py-5 muted">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-3 mb-0">Loading your gaming dashboard…</p>
+  </div>
+}

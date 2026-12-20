@@ -1,0 +1,58 @@
+<div class="fade-up">
+  <div class="page-head soft-card">
+    <div>
+      <span class="eyebrow">COMPETE &amp; WIN</span>
+      <h1>Tournaments</h1>
+      <p class="muted mb-0">Join a bracket, climb the ranks, grab the prize.</p>
+    </div>
+    <div class="head-art"><i class="bi bi-trophy-fill"></i></div>
+  </div>
+
+  <div class="spotlight soft-card mt-3">
+    <div class="spotlight-copy">
+      <span class="badge-soft"><span class="live-dot"></span> Registration open</span>
+      <h2>Neon Cup Qualifier</h2>
+      <p class="muted">Race through the neon city and secure your spot in the grand final. Top 16 advance.</p>
+      <div class="spotlight-meta">
+        <span><i class="bi bi-calendar-event"></i> Nov 22, 6:00 PM</span>
+        <span><i class="bi bi-cash-coin"></i> $2,500 prize pool</span>
+        <span><i class="bi bi-people"></i> 128 players</span>
+      </div>
+      <button class="btn btn-primary mt-3" type="button" (click)="toggle(1)">
+        {{ registered().has(1) ? 'Registered ✓' : 'Register now' }}
+      </button>
+    </div>
+    <div class="spotlight-art" aria-hidden="true">
+      <div class="art-ring"></div>
+      <i class="bi bi-trophy-fill"></i>
+    </div>
+  </div>
+
+  <div class="section-heading mt-4">
+    <div><h2>All Tournaments</h2><div class="sub">{{ tournaments().length }} events lined up</div></div>
+  </div>
+
+  <div class="row g-3">
+    @for (event of tournaments(); track event.id) {
+      <div class="col-md-6 col-xl-4">
+        <div class="soft-card event-card hoverable">
+          <div class="event-top">
+            <div [class]="'tournament-icon tone-' + event.tone"><i class="bi bi-trophy"></i></div>
+            <span class="badge-soft">{{ event.game }}</span>
+          </div>
+          <h3>{{ event.name }}</h3>
+          <div class="event-meta muted">
+            <span><i class="bi bi-clock"></i> {{ event.date }}</span>
+            <span><i class="bi bi-people"></i> {{ event.participants }} players</span>
+          </div>
+          <div class="event-bottom">
+            <div><span class="tiny muted">PRIZE POOL</span><strong>{{ event.prize }}</strong></div>
+            <button class="btn btn-sm" type="button" [class.btn-primary]="!registered().has(event.id)" [class.btn-light]="registered().has(event.id)" (click)="toggle(event.id)">
+              {{ registered().has(event.id) ? 'Joined' : 'Join' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

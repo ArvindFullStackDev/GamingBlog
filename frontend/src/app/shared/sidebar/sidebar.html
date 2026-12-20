@@ -1,0 +1,57 @@
+<aside class="sidebar" [class.is-open]="open()">
+  <div class="brand">
+    <div class="brand-mark"><i class="bi bi-controller"></i></div>
+    <div class="brand-copy">
+      <div class="brand-name">GAME<strong>HUB</strong></div>
+      <div class="brand-sub">GAMING HUB</div>
+    </div>
+  </div>
+
+  <div class="nav-caption">MENU</div>
+  <nav class="nav flex-column" aria-label="Main navigation">
+    @for (item of navItems; track item.route) {
+      <a
+        class="nav-link"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        (click)="close.emit()"
+      >
+        <i [class]="'nav-icon bi ' + item.icon"></i>
+        <span>{{ item.label }}</span>
+        @if (item.badge) {
+          <span class="nav-badge">{{ item.badge }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <div class="nav-caption mt-4">YOUR SPACE</div>
+  <nav class="nav flex-column" aria-label="Your space">
+    <a class="nav-link" href="#" (click)="$event.preventDefault()">
+      <i class="nav-icon bi bi-people-fill"></i><span>Friends</span>
+      <span class="online-dot"></span>
+    </a>
+    <a class="nav-link" href="#" (click)="$event.preventDefault()">
+      <i class="nav-icon bi bi-chat-dots-fill"></i><span>Messages</span>
+      <span class="nav-badge pink">5</span>
+    </a>
+  </nav>
+
+  <div class="side-spacer"></div>
+
+  <div class="side-promo">
+    <div class="promo-orb"><i class="bi bi-stars"></i></div>
+    <strong>Level up faster</strong>
+    <p>Unlock exclusive quests with GAMEHUB Pro.</p>
+    <button class="btn btn-light btn-sm w-100" type="button">Go Pro</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar tone-violet">AR</div>
+    <div class="profile-copy">
+      <strong>Alex Rivera</strong>
+      <span><i class="bi bi-circle-fill online"></i> Online</span>
+    </div>
+    <i class="bi bi-three-dots profile-dots"></i>
+  </div>
+</aside>

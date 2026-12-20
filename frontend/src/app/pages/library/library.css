@@ -1,0 +1,73 @@
+.page-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 1.9rem;
+  background: linear-gradient(115deg, #eee6ff, #ffe8f2);
+}
+
+.page-head h1 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.8rem;
+}
+
+.page-head p {
+  font-size: 0.85rem;
+}
+
+.head-art {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  color: #fff;
+  background: linear-gradient(135deg, #b79af6, #8062e4);
+  box-shadow: 0 12px 26px rgba(124, 92, 224, 0.25);
+}
+
+.library-card {
+  padding: 1.4rem;
+}
+
+.genre-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.library-search {
+  position: relative;
+  min-width: 220px;
+}
+
+.library-search i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a6a0c2;
+  font-size: 0.85rem;
+}
+
+.library-search input {
+  padding-left: 2.3rem;
+  font-size: 0.8rem;
+}
+
+.empty-state i {
+  font-size: 2.6rem;
+  color: #c8bee9;
+}
+
+.empty-state h3 {
+  margin-top: 0.7rem;
+  font-size: 1.1rem;
+}
+
+.empty-state p {
+  font-size: 0.82rem;
+}

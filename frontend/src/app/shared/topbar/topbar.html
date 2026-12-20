@@ -1,0 +1,112 @@
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Toggle menu" (click)="toggleSidebar.emit()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <div class="search-wrap">
+    <i class="bi bi-search search-icon"></i>
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search games, players, tournaments..."
+      aria-label="Search"
+      autocomplete="off"
+      [value]="search()"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)"
+    />
+    @if (searchLoading()) {
+      <span class="search-spinner spinner-border spinner-border-sm" aria-hidden="true"></span>
+    } @else if (search()) {
+      <button class="search-clear" type="button" aria-label="Clear search" (mousedown)="clearSearch()">
+        <i class="bi bi-x"></i>
+      </button>
+    } @else {
+      <span class="search-hint">Enter ↵</span>
+    }
+
+    @if (suggestionsOpen() && search().trim()) {
+      <div class="search-suggestions" role="listbox">
+        @for (game of suggestions(); track game.id; let i = $index) {
+          <button
+            class="suggestion"
+            type="button"
+            role="option"
+            [class.active]="activeSuggestionIndex() === i"
+            [attr.aria-selected]="activeSuggestionIndex() === i"
+            (mouseenter)="highlightSuggestion(i)"
+            (mousedown)="selectSuggestion(game)"
+          >
+            <span class="suggestion-icon" [style.background]="coverBackground(game)">
+              @if (!hasCoverImage(game)) {
+                {{ game.icon }}
+              }
+            </span>
+            <span class="suggestion-copy">
+              <strong>{{ game.shortTitle }}</strong>
+              <small>{{ game.title }} · {{ game.cheatCount }} codes</small>
+            </span>
+            <i class="bi bi-arrow-up-right"></i>
+          </button>
+        } @empty {
+          @if (!searchLoading()) {
+            <div class="suggestion-empty">No games found for “{{ search() }}”</div>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <div class="topbar-actions">
+    <button class="icon-btn d-none d-sm-inline-flex" type="button" aria-label="Messages">
+      <i class="bi bi-chat-dots"></i>
+      <span class="dot"></span>
+    </button>
+
+    <div class="popover-anchor">
+      <button class="icon-btn" type="button" aria-label="Notifications" (click)="toggleNotifications()">
+        <i class="bi bi-bell"></i>
+        <span class="dot"></span>
+      </button>
+
+      @if (notificationsOpen()) {
+        <div class="pop-panel notification-panel fade-up">
+          <div class="pop-head">
+            <strong>Notifications</strong>
+            <span class="tiny muted">3 new</span>
+          </div>
+          @for (item of notifications; track item.id) {
+            <div class="notification-row">
+              <div [class]="'avatar tone-' + item.tone"><i [class]="'bi ' + item.icon"></i></div>
+              <div class="notification-copy">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.detail }}</span>
+              </div>
+              <span class="tiny muted">{{ item.time }}</span>
+            </div>
+          }
+          <a class="pop-footer" href="#" (click)="$event.preventDefault()">View all notifications</a>
+        </div>
+      }
+    </div>
+
+    <div class="popover-anchor">
+      <button class="profile-btn" type="button" (click)="toggleProfile()">
+        <span class="avatar tone-violet">AR</span>
+        <span class="profile-name d-none d-md-inline">Alex</span>
+        <i class="bi bi-chevron-down chev d-none d-md-inline"></i>
+      </button>
+
+      @if (profileOpen()) {
+        <div class="pop-panel profile-panel fade-up">
+          <div class="pop-head"><strong>Alex Rivera</strong><span class="tiny muted">Pro Gamer</span></div>
+          <a href="#" (click)="$event.preventDefault()"><i class="bi bi-person"></i> My profile</a>
+          <a href="#" (click)="$event.preventDefault()"><i class="bi bi-gear"></i> Settings</a>
+          <a href="#" (click)="$event.preventDefault()"><i class="bi bi-box-arrow-right"></i> Log out</a>
+        </div>
+      }
+    </div>
+  </div>
+</header>

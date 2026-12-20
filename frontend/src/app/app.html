@@ -1,0 +1,21 @@
+<div class="app-shell" [class.hub-mode]="isCheatDetail()">
+  @if (!isCheatDetail()) {
+    <app-sidebar [open]="sidebarOpen()" (close)="sidebarOpen.set(false)" />
+
+    @if (sidebarOpen()) {
+      <div class="mobile-backdrop" (click)="sidebarOpen.set(false)" aria-hidden="true"></div>
+    }
+  }
+
+  <div class="main-column" [class.full-bleed]="isCheatDetail()">
+    @if (!isCheatDetail()) {
+      <app-topbar (toggleSidebar)="sidebarOpen.update((value) => !value)" />
+    }
+
+    <main class="content-area" [class.full-bleed]="isCheatDetail()">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-game-player />
+</div>

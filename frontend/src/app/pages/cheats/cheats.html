@@ -1,0 +1,84 @@
+<div class="fade-up">
+  <div class="page-head soft-card">
+    <div>
+      <span class="eyebrow">CHEAT CODE HUB</span>
+      <h1>Popular Cheat Code</h1>
+      <p class="muted mb-0">Pick a game thumbnail below to open its full cheat-code list.</p>
+    </div>
+    <div class="head-art"><i class="bi bi-lightning-charge-fill"></i></div>
+  </div>
+
+  <div class="featured-tabs" role="tablist" aria-label="Featured game">
+    @for (game of games(); track game.id) {
+      <button
+        class="featured-tab"
+        type="button"
+        role="tab"
+        [class.active]="featured()?.id === game.id"
+        [attr.aria-selected]="featured()?.id === game.id"
+        (click)="selectFeatured(game.id)"
+      >{{ game.shortTitle }}</button>
+    }
+  </div>
+
+  @if (featured(); as featuredGame) {
+    <div class="spotlight soft-card mt-3">
+      <div class="spotlight-copy">
+        <span class="badge-soft"><i class="bi bi-stars"></i> Featured game</span>
+        <h2>{{ featuredGame.title }}</h2>
+        <p class="muted">{{ featuredGame.cheatCount }} working codes for player, weapons, vehicles and extras.</p>
+        <a class="btn btn-primary" [routerLink]="['/cheats', featuredGame.id]" (click)="selectFeatured(featuredGame.id)">
+          Open {{ featuredGame.shortTitle }} cheats <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="spotlight-art" [style.background]="coverBackground(featuredGame)">
+        @if (!hasCoverImage(featuredGame)) {
+          <span>{{ featuredGame.icon }}</span>
+        }
+        <div class="art-ring"></div>
+      </div>
+    </div>
+  }
+
+  <div class="section-heading mt-4">
+    <div>
+      <h2>Browse by Game</h2>
+      <div class="sub">{{ games().length }} games · click an icon to see its cheats</div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    @for (game of games(); track game.id) {
+      <div class="col-6 col-md-4 col-xl-3">
+        <a
+          class="game-tile soft-card hoverable"
+          [class.selected]="featured()?.id === game.id"
+          [routerLink]="['/cheats', game.id]"
+          (click)="selectFeatured(game.id)"
+          [attr.aria-label]="'Open ' + game.shortTitle + ' cheat codes'"
+        >
+          <div class="tile-cover" [style.background]="coverBackground(game)">
+            @if (!hasCoverImage(game)) {
+              <span class="tile-icon">{{ game.icon }}</span>
+            }
+            <span class="tile-count"><i class="bi bi-lightning-charge-fill"></i> {{ game.cheatCount }}</span>
+            <span class="tile-open"><i class="bi bi-arrow-right"></i></span>
+          </div>
+          <div class="tile-body">
+            <h3>{{ game.shortTitle }}</h3>
+            <p>{{ game.genre }}</p>
+            <span class="platform"><i class="bi bi-pc-display"></i> {{ game.platform }}</span>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+
+  <div class="soft-card select-hint mt-4">
+    <i class="bi bi-info-circle"></i>
+    <div>
+      <h3>How it works</h3>
+      <p class="muted mb-0">Each game opens with categorized codes, a platform switcher, a video guide, and step-by-step instructions.</p>
+    </div>
+  </div>
+</div>

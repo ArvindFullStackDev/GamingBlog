@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\models",
+    "\\src\\app\\pages",
+    "\\src\\app\\pages\\cheats",
+    "\\src\\app\\pages\\dashboard",
+    "\\src\\app\\pages\\library",
+    "\\src\\app\\pages\\settings",
+    "\\src\\app\\services"
+  ],
+  "SelectedNode": "\\src\\app\\pages\\cheats\\cheat-detail.ts",
+  "PreviewInSolutionExplorer": false
+}

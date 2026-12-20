@@ -1,0 +1,155 @@
+.page-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 1.9rem;
+  background: linear-gradient(115deg, #e5f7ee, #e8e6ff);
+}
+
+.page-head h1 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.8rem;
+}
+
+.page-head p {
+  font-size: 0.85rem;
+}
+
+.head-art {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 2.1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ffd08a, #f0a44f);
+  box-shadow: 0 12px 26px rgba(224, 150, 60, 0.25);
+}
+
+.spotlight {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 210px;
+  padding: 1.7rem 2rem;
+  background: linear-gradient(120deg, #efe8ff, #ffe6ee 70%, #fff0df);
+}
+
+.spotlight-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.spotlight-copy h2 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 1.6rem;
+}
+
+.spotlight-copy p {
+  font-size: 0.84rem;
+}
+
+.spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #7e789d;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.spotlight-meta i {
+  margin-right: 0.3rem;
+  color: #8b6eea;
+}
+
+.spotlight-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34%;
+  display: grid;
+  place-items: center;
+}
+
+.spotlight-art > i {
+  position: relative;
+  z-index: 1;
+  font-size: 5rem;
+  color: #fff;
+  filter: drop-shadow(0 16px 20px rgba(180, 120, 60, 0.25));
+}
+
+.art-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #4fd39b;
+}
+
+.event-card {
+  padding: 1.3rem;
+}
+
+.event-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.tournament-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.event-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.event-meta i {
+  margin-right: 0.35rem;
+  color: #9b8fd0;
+}
+
+.event-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--pv-line);
+}
+
+.event-bottom strong {
+  display: block;
+  color: #38ac7c;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+}

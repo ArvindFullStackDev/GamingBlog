@@ -1,0 +1,56 @@
+<div class="fade-up">
+  <div class="page-head soft-card">
+    <div>
+      <span class="eyebrow">YOUR COLLECTION</span>
+      <h1>Game Library</h1>
+      <p class="muted mb-0">All your games in one pastel-powered place.</p>
+    </div>
+    <div class="head-art"><i class="bi bi-collection-play-fill"></i></div>
+  </div>
+
+  <div class="soft-card library-card mt-3">
+    <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <div class="genre-chips">
+        @for (genre of genres(); track genre) {
+          <button
+            class="chip"
+            type="button"
+            [class.active]="selectedGenre() === genre"
+            (click)="selectGenre(genre)"
+          >{{ genre }}</button>
+        }
+      </div>
+
+      <div class="library-search">
+        <i class="bi bi-search"></i>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Filter games..."
+          aria-label="Filter games"
+          [value]="search()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+      <h3 class="mb-0">Showing {{ visibleGames().length }} games</h3>
+      <span class="tiny muted">Sorted by recently played</span>
+    </div>
+
+    @if (visibleGames().length) {
+      <div class="row g-3">
+        @for (game of visibleGames(); track game.id) {
+          <div class="col-6 col-lg-4 col-xxl-3"><app-game-card [game]="game" /></div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state text-center py-5">
+        <i class="bi bi-search"></i>
+        <h3>No games found</h3>
+        <p class="muted">Try a different genre or search term.</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<article class="game-card soft-card hoverable" (click)="play()">
+  <div class="cover" [style.background]="game().coverGradient">
+    <span class="cover-icon">{{ game().icon }}</span>
+    <span class="rating"><i class="bi bi-star-fill"></i> {{ game().rating }}</span>
+    <span [class]="'status badge-soft tone-' + game().accent">{{ game().status }}</span>
+    <button class="play-btn" type="button" aria-label="Play {{ game().title }}" (click)="$event.stopPropagation(); play()">
+      <i class="bi bi-play-fill"></i>
+    </button>
+  </div>
+
+  <div class="game-info">
+    <div>
+      <h3>{{ game().title }}</h3>
+      <p>{{ game().developer }}</p>
+    </div>
+    <div class="genre-chip">{{ game().genre }}</div>
+  </div>
+
+  @if (game().progress > 0) {
+    <div class="progress-row">
+      <div class="d-flex justify-content-between tiny muted">
+        <span>Progress</span>
+        <span>{{ game().progress }}%</span>
+      </div>
+      <div class="progress mt-1">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="game().progress"
+          [attr.aria-valuenow]="game().progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        ></div>
+      </div>
+    </div>
+  } @else {
+    <div class="progress-row tiny muted">
+      <i class="bi bi-clock"></i> {{ game().hoursPlayed }} hours played
+    </div>
+  }
+</article>

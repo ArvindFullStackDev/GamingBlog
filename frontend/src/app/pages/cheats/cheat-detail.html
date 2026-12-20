@@ -1,0 +1,257 @@
+<div class="hub-page">
+  <header class="hub-header">
+    <div class="header-inner">
+      <a class="brand" routerLink="/dashboard" aria-label="GAMEHUB home">
+        <span class="brand-mark"><i class="bi bi-controller"></i></span>
+        <span>GAME<strong>HUB</strong></span>
+      </a>
+
+      <nav class="hub-nav" aria-label="GAMEHUB navigation">
+        <a routerLink="/dashboard">Home</a>
+        <a routerLink="/library">Games</a>
+        <a class="active" routerLink="/cheats">Cheat Codes</a>
+        <a href="#">Videos</a>
+        <a href="#">Guides</a>
+        <a href="#">News</a>
+        <a href="#">Community</a>
+        <a href="#">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="hub-search">
+          <i class="bi bi-search"></i>
+          <input
+            type="search"
+            placeholder="Search games, cheats..."
+            aria-label="Search cheat codes"
+            [value]="search()"
+            (input)="onSearch($event)"
+          />
+        </label>
+        <button class="login-btn" type="button">Login</button>
+      </div>
+    </div>
+  </header>
+
+  @if (game(); as g) {
+    <main class="hub-main">
+      <nav class="breadcrumb-line" aria-label="Breadcrumb">
+        <a routerLink="/dashboard">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <a routerLink="/cheats">Cheat Codes</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>{{ g.shortTitle }}</span>
+      </nav>
+
+      <section class="hero soft-card">
+        <div class="hero-cover" [style.background]="coverBackground(g)">
+          @if (!hasCoverImage(g)) {
+            <span>{{ g.icon }}</span>
+          }
+        </div>
+        <div class="hero-copy">
+          <span class="hub-tag"><i class="bi bi-lightning-charge-fill"></i> GAMEHUB Cheat Database</span>
+          <h1>{{ g.shortTitle }} - Cheat Codes</h1>
+          <p>
+            Complete list of working cheat codes for {{ g.title }} ({{ g.platform }}).
+            Unlock weapons, vehicles, health, money and more!
+          </p>
+          <div class="hero-meta">
+            <span><i class="bi bi-shield-check"></i> {{ platformCheats().length }} codes for {{ selectedPlatform() }}</span>
+            <span><i class="bi bi-clock-history"></i> Updated regularly</span>
+            <span><i class="bi" [class]="platformIcon(selectedPlatform())"></i> {{ selectedPlatform() }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="video-feature soft-card">
+        <div class="video-thumb">
+          <div class="thumb-glow" [style.background]="coverBackground(g)"></div>
+          <div class="thumb-top">
+            <span class="channel-mark">GH</span>
+            <span>GAMEHUB</span>
+          </div>
+          <div class="play-circle"><i class="bi bi-play-fill"></i></div>
+          <div class="thumb-bottom">
+            <div>
+              <strong>{{ g.shortTitle }} - All Cheat Codes</strong>
+              <span>Game Play With Arvind Gaming</span>
+            </div>
+            <button class="subscribe-btn" type="button">Subscribe</button>
+          </div>
+          <span class="duration">10:24</span>
+        </div>
+        <div class="video-info">
+          <span class="badge-soft"><i class="bi bi-play-circle"></i> Featured video</span>
+          <h2>All {{ g.shortTitle }} Cheat Codes</h2>
+          <p class="muted">Watch the complete guide, then copy any code from the table below.</p>
+          <div class="video-stats">
+            <span><i class="bi bi-eye"></i> 1.2M views</span>
+            <span><i class="bi bi-hand-thumbs-up"></i> 42K likes</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="platform-section">
+        <div class="platform-heading">
+          <div>
+            <h2>Choose your platform</h2>
+            <div class="sub">Switch console and the cheat codes update instantly</div>
+          </div>
+          <span class="platform-note"><i class="bi bi-info-circle"></i> Showing {{ visibleCheats().length }} of {{ platformCheats().length }} codes</span>
+        </div>
+        <div class="platform-switcher" role="tablist" aria-label="Select platform">
+          @for (platform of platforms; track platform) {
+            <button
+              class="platform-btn"
+              type="button"
+              role="tab"
+              [class.active]="selectedPlatform() === platform"
+              [disabled]="!availablePlatforms().includes(platform)"
+              [attr.aria-selected]="selectedPlatform() === platform"
+              (click)="selectPlatform(platform)"
+            >
+              <i class="bi" [class]="platformIcon(platform)"></i>
+              <span>{{ platform }}</span>
+              @if (availablePlatforms().includes(platform)) {
+                <small>{{ platformCount(g, platform) }}</small>
+              } @else {
+                <small>N/A</small>
+              }
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="categories-section">
+        <div class="section-heading">
+          <div>
+            <h2>Cheat Code Categories</h2>
+            <div class="sub">Jump straight to the type of cheat you need</div>
+          </div>
+        </div>
+        <div class="category-chips">
+          @for (category of categories; track category) {
+            <button
+              class="category-chip"
+              type="button"
+              [class.active]="activeCategory() === category"
+              (click)="selectCategory(category)"
+            >{{ category }}</button>
+          }
+        </div>
+      </section>
+
+      <section class="code-table-card soft-card">
+        <div class="table-head">
+          <div>
+            <h2>All {{ g.shortTitle }} Cheat Codes</h2>
+            <p class="muted mb-0">{{ visibleCheats().length }} code{{ visibleCheats().length === 1 ? '' : 's' }} shown</p>
+          </div>
+          <button
+            class="btn btn-sm copy-all-btn"
+            type="button"
+            (click)="copyAll()"
+            [disabled]="visibleCheats().length === 0"
+            [class.copied]="copiedAll()"
+          >
+            <i class="bi" [class.bi-check2]="copiedAll()" [class.bi-clipboard]="!copiedAll()"></i>
+            {{ copiedAll() ? 'Copied!' : 'Copy all' }}
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="code-table">
+            <thead>
+              <tr>
+                <th><i class="bi" [class]="platformIcon(selectedPlatform())"></i> {{ selectedPlatform() }}</th>
+                <th>Effect</th>
+                <th>Cheat Code</th>
+                <th><span class="visually-hidden">Copy</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (cheat of visibleCheats(); track cheat.id) {
+                <tr>
+                  <td>
+                    <span class="platform-pill"><i class="bi" [class]="platformIcon(cheat.platform)"></i> {{ cheat.platform }}</span>
+                  </td>
+                  <td class="effect-cell">{{ cheat.description }}</td>
+                  <td><code class="code-pill">{{ cheat.code }}</code></td>
+                  <td>
+                    <button class="row-copy" type="button" (click)="copy(cheat.code)" [attr.aria-label]="'Copy ' + cheat.code">
+                      <i class="bi" [class.bi-check2]="copiedCode() === cheat.code" [class.bi-copy]="copiedCode() !== cheat.code"></i>
+                      {{ copiedCode() === cheat.code ? 'Copied' : 'Copy' }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="empty-cell">
+                    <i class="bi bi-search"></i>
+                    <h3>No cheat codes found</h3>
+                    <p class="muted mb-0">Try another platform, search term or category.</p>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-card soft-card">
+        <div class="guide-thumb" [style.background]="coverBackground(g)">
+          <i class="bi bi-play-circle-fill"></i>
+          <span>10:24</span>
+        </div>
+        <div class="guide-copy">
+          <span class="badge-soft"><i class="bi bi-youtube"></i> Walkthrough</span>
+          <h2>{{ g.shortTitle }} - All Cheat Codes (Complete Guide)</h2>
+          <p class="muted mb-0">Game Play With Arvind · 1.2M views · Full HD gameplay guide</p>
+        </div>
+      </section>
+
+      <section class="how-to soft-card">
+        <span class="badge-soft"><i class="bi bi-info-circle"></i> Quick guide</span>
+        <h2>How to Use Cheat Codes?</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Open {{ g.shortTitle }}</h3>
+              <p>Start the game and load a save or begin a new game.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Type the cheat code</h3>
+              <p>Type the code or press the button combination at any time during gameplay.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Enjoy the effect</h3>
+              <p>The effect will be applied instantly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="hub-footer">
+        <span>© 2026 GAMEHUB · Cheat codes are provided for reference and educational use.</span>
+        <a routerLink="/cheats"><i class="bi bi-arrow-left me-1"></i> Back to all games</a>
+      </footer>
+    </main>
+  } @else {
+    <main class="hub-main">
+      <div class="soft-card not-found">
+        <i class="bi bi-question-circle"></i>
+        <h1>Game not found</h1>
+        <p class="muted">Choose a game from the cheat code hub.</p>
+        <a class="btn btn-primary" routerLink="/cheats">Back to all games</a>
+      </div>
+    </main>
+  }
+</div>

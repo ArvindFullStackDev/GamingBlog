@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "3N2pc7rfFpM=",
+  "success": true,
+  "projectFilePath": "E:\\Project\\Blog Project\\Gaming Blog\\backend\\GamingBlog.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Rishika\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.9\\microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
+    "C:\\Users\\Rishika\\.nuget\\packages\\microsoft.openapi\\2.7.5\\microsoft.openapi.2.7.5.nupkg.sha512"
+  ],
+  "logs": []
+}
